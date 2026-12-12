@@ -1,0 +1,6 @@
+{
+  "name": "Хат ва Маънӣ — Омӯзиши иероглифҳои чинӣ",
+  "description": "Барномаи интерактивӣ барои омӯзиши иероглифҳо, пинин, луғат ва санҷиши дониш дар 10 дарс.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,13 @@
+{
+	"appId": "tj.khatmani.hanzi",
+	"appName": "Хат ва Маънӣ",
+	"webDir": "dist",
+	"backgroundColor": "#090D16",
+	"android": {
+		"allowMixedContent": false,
+		"backgroundColor": "#090D16"
+	},
+	"server": {
+		"androidScheme": "https"
+	}
+}

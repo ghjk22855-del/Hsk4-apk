@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    background-color: #090D16;
+    color: #F1F5F9;
+    letter-spacing: 0.01em;
+  }
+}
+
+.font-display {
+  font-family: 'Cormorant Garamond', 'Manrope', Georgia, serif;
+}
+
+.font-hanzi {
+  font-family: 'Noto Serif SC', 'PingFang SC', 'Microsoft YaHei', serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.study-card-shadow {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 16px 40px -12px rgba(0, 0, 0, 0.55);
+}
+
+.tianzige-bg {
+  background-image:
+    linear-gradient(
+      to right,
+      transparent calc(50% - 0.5px),
+      rgba(148, 163, 184, 0.11) calc(50% - 0.5px),
+      rgba(148, 163, 184, 0.11) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent calc(50% - 0.5px),
+      rgba(148, 163, 184, 0.11) calc(50% - 0.5px),
+      rgba(148, 163, 184, 0.11) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    );
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
