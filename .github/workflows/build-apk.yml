@@ -5,6 +5,9 @@ on:
   push:
     branches: [ main, master ]
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -25,17 +28,42 @@ jobs:
 
       - name: Install dependencies and sync Capacitor Android
         run: |
-          npm install
+          npm install --legacy-peer-deps
           npm run android:sync
+
+      - name: Accept Android SDK licenses
+        run: |
+          if [ -n "$ANDROID_HOME" ] && [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          fi
 
       - name: Build Debug APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Verify APK
+        run: |
+          APK_PATH="android/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK_PATH"
+          unzip -tq "$APK_PATH"
+          sha256sum "$APK_PATH"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: khat-va-mani-android-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="apk-build-${{ github.run_number }}-${{ github.run_attempt }}"
+          APK_PATH="android/app/build/outputs/apk/debug/app-debug.apk"
+          SHA256=$(sha256sum "$APK_PATH" | awk '{print $1}')
+          gh release create "$TAG" "$APK_PATH#app-debug.apk" \
+            --title "Хат ва Маънӣ Android APK (#${{ github.run_number }})" \
+            --notes "Debug APK built automatically. SHA-256: \`$SHA256\`" \
+            --latest
